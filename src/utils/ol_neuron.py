@@ -17,6 +17,11 @@ from neuprint import fetch_neurons, NeuronCriteria as NC
 from queries.ol_neuron import \
     fetch_ol_rois_distance, fetch_ol_rois_synapses, fetch_ol_rois_assigned
 
+# プロジェクトルート/キャッシュディレクトリは毎回 find_dotenv() しないでモジュール内でキャッシュする
+_PROJECT_ROOT = Path(find_dotenv()).parent
+_CACHE_SKELETONS_DIR = _PROJECT_ROOT / "cache" / "skeletons"
+_CACHE_MESHES_DIR = _PROJECT_ROOT / "cache" / "meshes"
+
 
 class OLNeuron(ABC):
 
@@ -63,9 +68,8 @@ class OLNeuron(ABC):
         mesh : NeuronList
             A mesh for the neuron
         """
-        cachedir = Path(find_dotenv()).parent / "cache" / "meshes"
-        cachedir.mkdir(parents=True, exist_ok=True)
-        mesh_fn = cachedir / f"ms_{self.__body_id}.pickle"
+        _CACHE_MESHES_DIR.mkdir(parents=True, exist_ok=True)
+        mesh_fn = _CACHE_MESHES_DIR / f"ms_{self.__body_id}.pickle"
 
         if not ignore_cache and mesh_fn.is_file():
             with mesh_fn.open('rb') as mesh_fh:
@@ -104,9 +108,8 @@ class OLNeuron(ABC):
         skel : NeuronList
             A skeleton for the neuron of body_id
         """
-        cachedir = Path(find_dotenv()).parent / "cache" / "skeletons"
-        cachedir.mkdir(parents=True, exist_ok=True)
-        skel_fn = cachedir / f"sk_{self.__body_id}.pickle"
+        _CACHE_SKELETONS_DIR.mkdir(parents=True, exist_ok=True)
+        skel_fn = _CACHE_SKELETONS_DIR / f"sk_{self.__body_id}.pickle"
         if not ignore_cache and skel_fn.is_file():
             with skel_fn.open('rb') as skel_fh:
                 skel = pickle.load(skel_fh)

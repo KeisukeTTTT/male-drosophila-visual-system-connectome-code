@@ -2,7 +2,7 @@
 import warnings
 import os
 from neuprint import Client
-from dotenv import load_dotenv
+from dotenv import load_dotenv, find_dotenv
 
 
 def connect(
@@ -31,7 +31,8 @@ def connect(
         A client that connects to the configured server.
 
     """
-    load_dotenv()
+    # 明示的にプロジェクトの .env を探索して読み込む（cwd 依存を避ける）
+    load_dotenv(dotenv_path=find_dotenv(), override=False)
     client = None
     if instance:
         np_url = instance
