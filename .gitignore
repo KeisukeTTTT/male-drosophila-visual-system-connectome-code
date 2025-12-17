@@ -373,3 +373,7 @@ logs/*
 # pixi environments
 .pixi
 *.egg-info
+
+# Large data files
+src/mycode/neurons.csv
+src/mycode/neurons_with_max_x2z2.csv
