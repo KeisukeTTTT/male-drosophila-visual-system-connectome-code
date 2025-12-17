@@ -36,6 +36,7 @@ platforms =  ["win-64", "linux-64", "osx-64", "osx-arm64"]
 
 [tool.pixi.pypi-dependencies]
 male-drosophila-visual-system-connectome-code = { path = ".", editable = true }
+numpy = ">=1.26,<2"
 
 [tool.pixi.tasks]
 
@@ -74,7 +75,6 @@ clean-cache = { depends-on=[
 
 [tool.pixi.dependencies]
 ipykernel = ">=6.29.5,<7"
-numpy = "==1.26"
 nptyping = "==2.4.1"
 pynrrd = ">=1.0.0,<2"
 python-dotenv = ">=1.0.1,<2"
